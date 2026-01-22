@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #2c003e, #000);
+        color: white;
+        overflow-x: hidden;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    h1 {
+        font-size: 48px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .message {
+        max-width: 750px;
+        margin: auto;
+        font-size: 18px;
+        line-height: 1.7;
+        opacity: 0.9;
+    }
+
+    .gallery {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 50px;
+    }
+
+    .gallery img {
+    width: 200px;
+    height: auto;              /* JANGAN paksa tinggi */
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.25);
+    image-rendering: auto;
+}
+
+
+    .gallery img:hover {
+        transform: scale(1.12);
+        box-shadow: 0 0 35px rgba(255,255,255,0.6);
+    }
+
+    button {
+        margin-top: 50px;
+        padding: 18px 45px;
+        font-size: 18px;
+        border-radius: 40px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff512f, #dd2476);
+        color: white;
+        box-shadow: 0 0 25px rgba(255,80,80,0.6);
+        transition: transform 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+    .title {
+    font-size: 72px;      /* BESAR */
+    font-weight: 900;     /* BOLD */
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 25px rgba(255,255,255,0.6);
+}
+h1 {
+    font-size: 48px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 25px rgba(255,255,255,0.6);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<h1 class="title">🎆 HAPPY BIRTHDAY KE 21🎆</h1>
+
+
+<div class="message">
+    Semoga kau terus berjaya dan dapat menamatkan Diploma dengan cemerlang.
+    Kami semua sentiasa ada di belakang kau, menyokong dan mendoakan yang terbaik.
+    Terima kasih sebab jadi kawan aku hampir 10 tahun — gila lama weh 😂🔥
+</div>
+
+<div class="gallery">
+    <img src="photo/photo1.jpg">
+    <img src="photo/photo2.jpg">
+    <img src="photo/photo3.jpg">
+    <img src="photo/photo4.jpg">
+</div>
+
+<button onclick="surprise()">🎁 Click for Surprise</button>
+
+<script>
+function surprise() {
+    alert("🎉 Happy Birthday Zul! Stay strong, stay winning 💪🔥");
+}
+</script>
+
+<!-- FIREWORKS SCRIPT -->
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 80; i++) {
+        particles.push({
+            x, y,
+            dx: (Math.random() - 0.5) * 6,
+            dy: (Math.random() - 0.5) * 6,
+            life: 100
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.life <= 0) particles.splice(i, 1);
+    });
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 900);
+animate();
+</script>
+
+</body>
+</html>
